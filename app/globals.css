@@ -1,0 +1,102 @@
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap");
+
+@import "tailwindcss";
+
+@theme {
+  --color-bg0: rgb(11 11 13);
+  --color-bg1: rgb(18 18 22);
+
+  --color-fg0: rgb(245 245 245);
+  --color-fg1: rgb(161 161 170);
+
+  --color-gold: rgb(212 175 55);
+  --color-blue: rgb(14, 165, 233);
+
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+
+  --font-sans: "Geist", system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono", monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html,
+  body {
+    height: 100%;
+    font-family: theme("fontFamily.sans");
+  }
+
+  body {
+    color: theme("colors.fg0");
+    background: theme("colors.bg0");
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Improve mobile performance - disable fixed backgrounds on small screens */
+  @media (max-width: 768px) {
+    * {
+      background-attachment: scroll !important;
+    }
+  }
+
+  /* Improve focus visibility for accessibility */
+  *:focus-visible {
+    outline: 2px solid theme("colors.gold");
+    outline-offset: 2px;
+  }
+
+  /* Skip to content link for accessibility */
+  .skip-to-content {
+    position: absolute;
+    left: -9999px;
+    z-index: 999;
+    padding: 1em;
+    background-color: theme("colors.bg1");
+    color: theme("colors.fg0");
+    text-decoration: none;
+  }
+
+  .skip-to-content:focus {
+    left: 50%;
+    transform: translateX(-50%);
+    top: 1rem;
+  }
+}
+
+@layer components {
+  /* Typography scales */
+  h1 {
+    @apply text-5xl md:text-7xl font-bold tracking-tighter leading-tight;
+  }
+
+  h2 {
+    @apply text-3xl md:text-4xl font-bold tracking-tight leading-snug;
+  }
+
+  h3 {
+    @apply text-xl md:text-2xl font-semibold tracking-tight;
+  }
+
+  h4 {
+    @apply text-lg font-semibold tracking-tight;
+  }
+
+  p {
+    @apply text-base leading-relaxed;
+  }
+}
+
+/* valfritt: en premium “edge” effekt */
+@layer utilities {
+  .gold-glow {
+    box-shadow: 0 0 0 1px
+        color-mix(in srgb, theme("colors.gold") 18%, transparent),
+      0 10px 30px rgb(0 0 0 / 0.45);
+  }
+}
